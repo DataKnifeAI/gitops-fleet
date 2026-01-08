@@ -13,14 +13,11 @@ spec:
   branch: main
   
   # Target cluster (namespace is defined in the repository manifests)
-  # Option 1: Target by cluster name (if cluster is registered in Rancher)
+  # Target by cluster display name using clusterSelector
   targets:
-    - clusterName: prd-apps
-  # Option 2: Use clusterSelector with labels instead (uncomment if needed)
-  # targets:
-  #   - clusterSelector:
-  #       matchLabels:
-  #         cluster-name: prd-apps
+    - clusterSelector:
+        matchLabels:
+          management.cattle.io/cluster-display-name: prd-apps
   
   # Path to deploy (root of the repository)
   paths:

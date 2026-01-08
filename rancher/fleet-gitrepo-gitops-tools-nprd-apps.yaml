@@ -13,14 +13,11 @@ spec:
   branch: main
   
   # Target cluster and namespace
-  # Option 1: Target by cluster name (if cluster is registered in Rancher)
+  # Target by cluster display name using clusterSelector
   targets:
-    - clusterName: nprd-apps
-  # Option 2: Use clusterSelector with labels instead (uncomment if needed)
-  # targets:
-  #   - clusterSelector:
-  #       matchLabels:
-  #         cluster-name: nprd-apps
+    - clusterSelector:
+        matchLabels:
+          management.cattle.io/cluster-display-name: nprd-apps
   
   # Path to the Kustomize overlay for nprd-apps
   paths:
