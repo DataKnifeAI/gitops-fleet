@@ -1,0 +1,37 @@
+apiVersion: fleet.cattle.io/v1alpha1
+kind: GitRepo
+metadata:
+  name: gitops-mcp-prd-apps
+  namespace: fleet-default
+  labels:
+    app: gitops-mcp
+    cluster: prd-apps
+    managed-by: gitops
+spec:
+  # GitHub repository URL
+  repo: https://github.com/surrealwolf/gitops-mcp.git
+  branch: main
+  
+  # Target cluster (namespace is defined in the repository manifests)
+  # Option 1: Target by cluster name (if cluster is registered in Rancher)
+  targets:
+    - clusterName: prd-apps
+  # Option 2: Use clusterSelector with labels instead (uncomment if needed)
+  # targets:
+  #   - clusterSelector:
+  #       matchLabels:
+  #         cluster-name: prd-apps
+  
+  # Path to deploy (root of the repository)
+  paths:
+    - .
+  
+  # Client secret name for private repos (if needed)
+  clientSecretName: github-credentials
+  
+  # Self-healing: Enable drift correction to automatically correct any manual changes
+  correctDrift:
+    enabled: true
+  
+  # Polling interval (default is 1 minute)
+  # pollInterval: 1m
