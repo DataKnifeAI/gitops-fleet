@@ -9,7 +9,7 @@ metadata:
     managed-by: gitops
 spec:
   # GitHub repository URL
-  repo: https://github.com/surrealwolf/gitops-mcp.git
+  repo: https://github.com/DataKnifeAI/gitops-mcp.git
   branch: main
   
   # Target cluster (namespace is defined in the repository manifests)

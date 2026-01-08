@@ -41,7 +41,7 @@ kubectl get bundles -n fleet-default
 
 ### Configuration Details
 
-- **Repository**: https://github.com/surrealwolf/gitops-fleet.git
+- **Repository**: https://github.com/DataKnifeAI/gitops-fleet.git
 - **Branch**: main
 - **Target Cluster**: nprd-apps
 - **Target Namespace**: managed-tools
