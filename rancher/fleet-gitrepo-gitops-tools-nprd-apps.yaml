@@ -9,7 +9,7 @@ metadata:
     managed-by: gitops
 spec:
   # GitHub repository URL
-  repo: https://github.com/DataKnifeAI/gitops-fleet.git
+  repo: https://github.com/DataKnifeAI/gitops-tools.git
   branch: main
   
   # Target cluster and namespace
