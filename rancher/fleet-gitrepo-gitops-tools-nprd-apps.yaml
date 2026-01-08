@@ -29,5 +29,9 @@ spec:
   # Client secret name for private repos (if needed)
   clientSecretName: github-credentials
   
+  # Self-healing: Enable drift correction to automatically correct any manual changes
+  correctDrift:
+    enabled: true
+  
   # Polling interval (default is 1 minute)
   # pollInterval: 1m
