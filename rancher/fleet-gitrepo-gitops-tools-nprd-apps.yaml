@@ -1,10 +1,10 @@
 apiVersion: fleet.cattle.io/v1alpha1
 kind: GitRepo
 metadata:
-  name: gitops-fleet-nprd-apps
+  name: gitops-tools-nprd-apps
   namespace: fleet-default
   labels:
-    app: gitops-fleet
+    app: gitops-tools
     cluster: nprd-apps
     managed-by: gitops
 spec:
@@ -27,13 +27,7 @@ spec:
     - harbor/overlays/nprd-apps
   
   # Client secret name for private repos (if needed)
-  # clientSecretName: github-credentials
+  clientSecretName: github-credentials
   
   # Polling interval (default is 1 minute)
   # pollInterval: 1m
-  
-  # Incremental sync - only sync changed files
-  incremental: true
-  
-  # Keep resources that are no longer in the repo
-  # keepResources: false

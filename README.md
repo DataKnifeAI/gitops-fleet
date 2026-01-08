@@ -4,7 +4,7 @@ This repository contains Rancher Fleet GitRepo configurations for managing deplo
 
 ## Files
 
-- `fleet-gitrepo-nprd-apps.yaml` - Rancher Fleet GitRepo resource that connects this GitHub repository to the nprd-apps cluster
+- `fleet-gitrepo-gitops-tools-nprd-apps.yaml` - Rancher Fleet GitRepo resource that connects this GitHub repository to the nprd-apps cluster
 
 ## Setup Instructions
 
@@ -19,7 +19,7 @@ This repository contains Rancher Fleet GitRepo configurations for managing deplo
 Apply the GitRepo manifest to your cluster:
 
 ```bash
-kubectl apply -f rancher/fleet-gitrepo-nprd-apps.yaml
+kubectl apply -f rancher/fleet-gitrepo-gitops-tools-nprd-apps.yaml
 ```
 
 Or if using Rancher MCP tools, you can create it programmatically.
@@ -29,8 +29,8 @@ Or if using Rancher MCP tools, you can create it programmatically.
 After applying, verify the GitRepo status:
 
 ```bash
-kubectl get gitrepo -n fleet-default gitops-fleet-nprd-apps
-kubectl describe gitrepo -n fleet-default gitops-fleet-nprd-apps
+kubectl get gitrepo -n fleet-default gitops-tools-nprd-apps
+kubectl describe gitrepo -n fleet-default gitops-tools-nprd-apps
 ```
 
 Check the Fleet bundles:
@@ -72,5 +72,5 @@ clientSecretName: github-credentials
 ### Troubleshooting
 
 - Check Fleet agent logs: `kubectl logs -n cattle-fleet-system -l app=fleet-agent`
-- Check GitRepo status: `kubectl describe gitrepo -n fleet-default gitops-fleet-nprd-apps`
+- Check GitRepo status: `kubectl describe gitrepo -n fleet-default gitops-tools-nprd-apps`
 - Verify cluster registration: Ensure the cluster is properly registered in Rancher
