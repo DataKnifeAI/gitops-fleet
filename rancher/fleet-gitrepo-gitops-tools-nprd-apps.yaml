@@ -30,5 +30,8 @@ spec:
   correctDrift:
     enabled: true
   
+  # Keep resources: Always keep resources even if removed from Git or GitRepo is deleted
+  keepResources: true
+  
   # Polling interval (default is 1 minute)
   # pollInterval: 1m
