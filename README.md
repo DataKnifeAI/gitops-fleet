@@ -4,31 +4,43 @@ This repository contains Rancher Fleet GitRepo configurations for managing deplo
 
 ## Files
 
-- `fleet-gitrepo-gitops-tools-nprd-apps.yaml` - Rancher Fleet GitRepo resource that connects this GitHub repository to the nprd-apps cluster
+- `fleet-gitrepo-gitops-mcp-prd-apps.yaml` - Rancher Fleet GitRepo for MCP applications on prd-apps cluster
+- `fleet-gitrepo-gitops-tools-nprd-apps.yaml` - Rancher Fleet GitRepo for tools (Harbor) on nprd-apps cluster
 
 ## Setup Instructions
 
 ### Prerequisites
 
 1. Rancher Fleet must be installed and running in your cluster
-2. You must have cluster admin permissions on the nprd-apps cluster
-3. The cluster must be registered in Rancher with the name `nprd-apps`
+2. You must have cluster admin permissions on the target clusters
+3. Clusters must be registered in Rancher with the correct display names:
+   - `prd-apps` for MCP applications
+   - `nprd-apps` for tools
 
-### Applying the GitOps Connection
+### Applying the GitOps Connections
 
-Apply the GitRepo manifest to your cluster:
+Apply the GitRepo manifests to your cluster:
 
 ```bash
+# Apply MCP GitRepo for prd-apps cluster
+kubectl apply -f rancher/fleet-gitrepo-gitops-mcp-prd-apps.yaml
+
+# Apply tools GitRepo for nprd-apps cluster
 kubectl apply -f rancher/fleet-gitrepo-gitops-tools-nprd-apps.yaml
 ```
 
-Or if using Rancher MCP tools, you can create it programmatically.
+Or if using Rancher MCP tools, you can create them programmatically.
 
 ### Verification
 
 After applying, verify the GitRepo status:
 
 ```bash
+# Check MCP GitRepo
+kubectl get gitrepo -n fleet-default gitops-mcp-prd-apps
+kubectl describe gitrepo -n fleet-default gitops-mcp-prd-apps
+
+# Check tools GitRepo
 kubectl get gitrepo -n fleet-default gitops-tools-nprd-apps
 kubectl describe gitrepo -n fleet-default gitops-tools-nprd-apps
 ```
@@ -41,15 +53,31 @@ kubectl get bundles -n fleet-default
 
 ### Configuration Details
 
-- **Repository**: https://github.com/DataKnifeAI/gitops-fleet.git
+#### MCP GitRepo (prd-apps)
+
+- **Repository**: https://github.com/DataKnifeAI/gitops-mcp.git
+- **Branch**: main
+- **Target Cluster**: prd-apps
+- **Path**: `.` (root of repository)
+- **Cluster Selector**: `management.cattle.io/cluster-display-name: prd-apps`
+
+The GitRepo will:
+- Monitor the entire repository root
+- Deploy MCP server resources to the prd-apps cluster
+- Automatically sync changes when commits are pushed to the main branch
+
+#### Tools GitRepo (nprd-apps)
+
+- **Repository**: https://github.com/DataKnifeAI/gitops-tools.git
 - **Branch**: main
 - **Target Cluster**: nprd-apps
 - **Target Namespace**: managed-tools
 - **Path**: harbor/overlays/nprd-apps
+- **Cluster Selector**: `management.cattle.io/cluster-display-name: nprd-apps`
 
 The GitRepo will:
 - Monitor the `harbor/overlays/nprd-apps` path in the repository
-- Deploy resources to the `managed-tools` namespace on the `nprd-apps` cluster
+- Deploy Harbor resources to the `managed-tools` namespace on the `nprd-apps` cluster
 - Automatically sync changes when commits are pushed to the main branch
 
 ### Private Repository
@@ -64,7 +92,7 @@ kubectl create secret generic github-credentials \
   -n fleet-default
 ```
 
-2. Uncomment and update the `clientSecretName` field in the GitRepo manifest:
+2. The `clientSecretName` field is already configured in both GitRepo manifests:
 ```yaml
 clientSecretName: github-credentials
 ```
@@ -72,5 +100,15 @@ clientSecretName: github-credentials
 ### Troubleshooting
 
 - Check Fleet agent logs: `kubectl logs -n cattle-fleet-system -l app=fleet-agent`
-- Check GitRepo status: `kubectl describe gitrepo -n fleet-default gitops-tools-nprd-apps`
-- Verify cluster registration: Ensure the cluster is properly registered in Rancher
+- Check GitRepo status for both repos:
+  - `kubectl describe gitrepo -n fleet-default gitops-mcp-prd-apps`
+  - `kubectl describe gitrepo -n fleet-default gitops-tools-nprd-apps`
+- Verify cluster registration: Ensure clusters are properly registered in Rancher with correct display names
+- Check bundle status: `kubectl get bundles -n fleet-default -o wide`
+- View bundle details: `kubectl describe bundle <bundle-name> -n fleet-default`
+
+#### Common Issues
+
+- **No clusters available**: Verify cluster display names match exactly (`prd-apps` or `nprd-apps`)
+- **ImagePullBackOff**: Check that container images exist and image pull secrets are configured
+- **Bundle in WaitApplied state**: Fleet is processing resources; check bundle logs for specific errors
