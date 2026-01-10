@@ -71,12 +71,16 @@ The GitRepo will:
 - **Repository**: https://github.com/DataKnifeAI/gitops-tools.git
 - **Branch**: main
 - **Target Cluster**: nprd-apps
-- **Path**: `.` (root of repository)
+- **Paths**: 
+  - `github-runner/overlays/nprd-apps`
+  - `gitlab-runner/overlays/nprd-apps`
+  - `harbor/overlays/nprd-apps`
+  - `graylog/overlays/nprd-apps`
 - **Cluster Selector**: `management.cattle.io/cluster-display-name: nprd-apps`
 
 The GitRepo will:
-- Monitor the entire repository root
-- Deploy all tools resources to the nprd-apps cluster
+- Monitor overlay directories for each tool (not base directories)
+- Deploy github-runner, gitlab-runner, harbor, and graylog to the nprd-apps cluster
 - Automatically sync changes when commits are pushed to the main branch
 
 ### Private Repository

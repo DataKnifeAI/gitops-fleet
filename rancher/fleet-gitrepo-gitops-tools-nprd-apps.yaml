@@ -19,9 +19,12 @@ spec:
         matchLabels:
           management.cattle.io/cluster-display-name: nprd-apps
   
-  # Path to deploy (root of the repository)
+  # Paths to deploy (overlay directories only, not base)
   paths:
-    - .
+    - github-runner/overlays/nprd-apps
+    - gitlab-runner/overlays/nprd-apps
+    - harbor/overlays/nprd-apps
+    - graylog/overlays/nprd-apps
   
   # Client secret name for private repos (if needed)
   clientSecretName: github-credentials
