@@ -83,7 +83,7 @@ The GitRepo will:
 - Deploy github-runner, gitlab-runner, harbor, and grafana (Loki stack) to the nprd-apps cluster
 - Automatically sync changes when commits are pushed to the main branch
 
-> **Note:** GitRepos use `keepResources: true`. Removing a path or deleting manifests (for example Harbor CA DaemonSet cleanup in [gitops-mcp](https://github.com/DataKnifeAI/gitops-mcp)) does not delete already-applied cluster objects — clean those up manually if needed.
+> **Note:** GitRepos use `keepResources: true`. Manifest removals (e.g. Harbor CA DaemonSet cleanup in [gitops-mcp](https://github.com/DataKnifeAI/gitops-mcp)) may leave orphan objects — delete those manually if needed.
 
 ### Private Repository
 
