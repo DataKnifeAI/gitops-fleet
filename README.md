@@ -1,5 +1,8 @@
 # GitOps Fleet
 
+![GitOps Fleet — Rancher repository connections](docs/assets/gitops-fleet-hero.jpg)
+
+
 This repository contains Rancher Fleet GitRepo configurations for managing deployments across Kubernetes clusters.
 
 ## Files
