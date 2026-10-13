@@ -21,10 +21,8 @@ spec:
   
   # Paths to deploy (overlay directories only, not base)
   paths:
-    - github-runner/overlays/nprd-apps
     - gitlab-runner/overlays/nprd-apps
     - harbor/overlays/nprd-apps
-    - grafana/overlays/nprd-apps
   
   # Client secret name for private repos (if needed)
   clientSecretName: github-credentials

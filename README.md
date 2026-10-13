@@ -8,7 +8,7 @@ This repository contains Rancher Fleet GitRepo configurations for managing deplo
 ## Files
 
 - `fleet-gitrepo-gitops-mcp-prd-apps.yaml` - Rancher Fleet GitRepo for MCP applications on prd-apps cluster
-- `fleet-gitrepo-gitops-tools-nprd-apps.yaml` - Rancher Fleet GitRepo for tools (Harbor, runners, Grafana/Loki) on nprd-apps cluster
+- `fleet-gitrepo-gitops-tools-nprd-apps.yaml` - Rancher Fleet GitRepo for tools (Harbor and the GitLab runner) on nprd-apps cluster
 
 ## Setup Instructions
 
@@ -75,15 +75,13 @@ The GitRepo will:
 - **Branch**: main
 - **Target Cluster**: nprd-apps
 - **Paths**: 
-  - `github-runner/overlays/nprd-apps`
   - `gitlab-runner/overlays/nprd-apps`
   - `harbor/overlays/nprd-apps`
-  - `grafana/overlays/nprd-apps`
 - **Cluster Selector**: `management.cattle.io/cluster-display-name: nprd-apps`
 
 The GitRepo will:
 - Monitor overlay directories for each tool (not base directories)
-- Deploy github-runner, gitlab-runner, harbor, and grafana (Loki stack) to the nprd-apps cluster
+- Deploy the GitLab runner and Harbor to the nprd-apps cluster
 - Automatically sync changes when commits are pushed to the main branch
 
 > **Note:** GitRepos use `keepResources: true`. Manifest removals (e.g. Harbor CA DaemonSet cleanup in [gitops-mcp](https://github.com/DataKnifeAI/gitops-mcp)) may leave orphan objects — delete those manually if needed.
