@@ -11,27 +11,27 @@ spec:
   # GitHub repository URL
   repo: https://github.com/DataKnifeAI/gitops-mcp.git
   branch: main
-  
+
   # Target cluster (namespace is defined in the repository manifests)
   # Target by cluster display name using clusterSelector
   targets:
     - clusterSelector:
         matchLabels:
           management.cattle.io/cluster-display-name: prd-apps
-  
+
   # Path to deploy (root of the repository)
   paths:
     - .
-  
+
   # Client secret name for private repos (if needed)
   clientSecretName: github-credentials
-  
+
   # Self-healing: Enable drift correction to automatically correct any manual changes
   correctDrift:
     enabled: true
-  
+
   # Keep resources: Always keep resources even if removed from Git or GitRepo is deleted
   keepResources: true
-  
+
   # Polling interval (default is 1 minute)
   # pollInterval: 1m

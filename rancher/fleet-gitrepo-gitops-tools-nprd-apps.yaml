@@ -11,28 +11,28 @@ spec:
   # GitHub repository URL
   repo: https://github.com/DataKnifeAI/gitops-tools.git
   branch: main
-  
+
   # Target cluster and namespace
   # Target by cluster display name using clusterSelector
   targets:
     - clusterSelector:
         matchLabels:
           management.cattle.io/cluster-display-name: nprd-apps
-  
+
   # Paths to deploy (overlay directories only, not base)
   paths:
     - gitlab-runner/overlays/nprd-apps
     - harbor/overlays/nprd-apps
-  
+
   # Client secret name for private repos (if needed)
   clientSecretName: github-credentials
-  
+
   # Self-healing: Enable drift correction to automatically correct any manual changes
   correctDrift:
     enabled: true
-  
+
   # Keep resources: Always keep resources even if removed from Git or GitRepo is deleted
   keepResources: true
-  
+
   # Polling interval (default is 1 minute)
   # pollInterval: 1m
