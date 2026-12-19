@@ -8,43 +8,23 @@ on:
       - develop
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
-  validate:
-    name: Validate YAML
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Validate YAML files
-        run: |
-          echo "Validating YAML files..."
-          find . -name "*.yaml" -o -name "*.yml" | while read file; do
-            echo "Validating $file..."
-            python3 -c "import yaml; yaml.safe_load(open('$file'))" && echo "✓ $file is valid" || echo "❌ $file failed validation"
-          done
-
-      - name: Validate Kubernetes manifests
-        run: |
-          echo "Checking Kubernetes manifest structure..."
-          find . -name "*.yaml" -o -name "*.yml" | while read file; do
-            if grep -q "kind:" "$file" && grep -q "apiVersion:" "$file"; then
-              echo "✓ Found Kubernetes manifest: $file"
-            fi
-          done || true
-
-      - name: Check repository structure
-        run: |
-          echo "Checking repository structure..."
-          [ -f "README.md" ] && echo "✓ README.md exists" || echo "⚠️  No README.md"
-          [ -d "rancher" ] && echo "✓ rancher directory exists" || echo "⚠️  No rancher directory"
+  yaml:
+    uses: DataKnifeAI/sunobe/.github/workflows/yaml.yml@main
+    with:
+      paths: ".github/workflows/*.yml .github/dependabot.yml rancher/*.yaml"
 
   push-to-gitlab:
     name: Push to GitLab
-    uses: DataKnifeAI/github-workflows/.github/workflows/reusable-gitlab-mirror-push.yml@main
-    needs:
-      - validate
-    if: always() && needs.validate.result == 'success'
-    secrets: inherit
+    needs: [yaml]
+    if: >-
+      always() && needs.yaml.result == 'success' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: DataKnifeAI/sunobe/.github/workflows/mirror.yml@main
+    secrets:
+      GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
     with:
       gitlab_mirror_path: dk-raas/dkai/devops/gitops-fleet
